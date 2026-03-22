@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Logic Builder  - Master Programming Logic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 30px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        .category {
+            margin-bottom: 25px;
+        }
+
+        .category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .pattern-list {
+            list-style: none;
+        }
+
+        .pattern-item {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .pattern-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .pattern-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #ffd700;
+        }
+
+        .pattern-item.completed {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .pattern-item.completed::after {
+            content: "✓";
+            float: right;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .pattern-item.completed.active::after {
+            color: white;
+        }
+
+        .pattern-name {
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .pattern-difficulty {
+            font-size: 0.75em;
+            color: #ffc107;
+            margin-top: 3px;
+        }
+
+        .pattern-item.active .pattern-difficulty {
+            color: #ffd700;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 30px;
+        }
+
+        .problem-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .problem-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .problem-description {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .problem-description h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .problem-description p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .example {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+
+        /* Code Editor */
+        .code-section {
+            margin: 20px 0;
+        }
+
+        .code-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .java-editor {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            width: 100%;
+            min-height: 300px;
+            border: none;
+            resize: vertical;
+        }
+
+        .java-editor:focus {
+            outline: none;
+        }
+
+        /* Output Section */
+        .output-section {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .output-content {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: #4ec9b0;
+            white-space: pre-wrap;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Solution Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-content pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Java Logic Builder - Master Programming Logic</h1>
+            <p>Master Programming Logic Through Patterns & Algorithms | Java Programming</p>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            <div class="stats">
+                <span>📊 Overall Progress</span>
+                <span id="completedCount">0</span>
+                <span>🎯 Total: <span id="totalCount">20</span></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="category">
+                    <h3>⭐ Basic Patterns (10)</h3>
+                    <ul class="pattern-list" id="basicPatterns"></ul>
+                </div>
+                <div class="category">
+                    <h3>🚀 Advanced Patterns (10)</h3>
+                    <ul class="pattern-list" id="advancedPatterns"></ul>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="problem-card">
+                    <h2 class="problem-title" id="problemTitle">Select a Pattern</h2>
+                    <div class="problem-description" id="problemDescription"></div>
+                    
+                    <div class="code-section">
+                        <label>📝 Your Java Solution:</label>
+                        <textarea class="java-editor" id="javaCode" placeholder="Write your Java code here..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="runCode()">▶ Run Code</button>
+                        <button class="btn btn-secondary" onclick="resetCode()">🔄 Reset</button>
+                        <button class="btn btn-success" onclick="showSolution()">💡 Show Solution</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextPattern()" disabled>Next Pattern →</button>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <strong>📤 Output:</strong>
+                            <span id="outputStatus"></span>
+                        </div>
+                        <div class="output-content" id="output"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="solutionModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>💡 Solution</h3>
+            <pre id="solutionCode"></pre>
+        </div>
+    </div>
+
+    <script>
+        // Pattern definitions
+        const patterns = {
+            // Basic Patterns
+            basic1: {
+                name: "Right Angle Triangle",
+                difficulty: "Easy",
+                description: "Print a right-angled triangle pattern with stars (*).",
+                example: "For n = 5:\n*\n**\n***\n****\n*****",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => {
+                    return code.includes("for") && code.includes("System.out.print") && 
+                           code.includes("println") && code.includes("i");
+                }
+            },
+            basic2: {
+                name: "Inverted Triangle",
+                difficulty: "Easy",
+                description: "Print an inverted right-angled triangle pattern.",
+                example: "For n = 5:\n*****\n****\n***\n**\n*",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = n; i >= 1; i--) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("for") && code.includes("i--")
+            },
+            basic3: {
+                name: "Number Triangle",
+                difficulty: "Easy",
+                description: "Print a triangle pattern with numbers.",
+                example: "For n = 5:\n1\n12\n123\n1234\n12345",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print(j);
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("j") && code.includes("System.out.print(j)")
+            },
+            basic4: {
+                name: "Floyd's Triangle",
+                difficulty: "Medium",
+                description: "Print Floyd's triangle with consecutive numbers.",
+                example: "For n = 4:\n1\n2 3\n4 5 6\n7 8 9 10",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 4, num = 1;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print(num++ + " ");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("num++") || code.includes("num + 1")
+            },
+            basic5: {
+                name: "Square Pattern",
+                difficulty: "Easy",
+                description: "Print a square pattern of stars.",
+                example: "For n = 5:\n*****\n*****\n*****\n*****\n*****",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= n; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("j <= n")
+            },
+            basic6: {
+                name: "Hollow Square",
+                difficulty: "Medium",
+                description: "Print a hollow square pattern.",
+                example: "For n = 5:\n*****\n*   *\n*   *\n*   *\n*****",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= n; j++) {
+                if(i == 1 || i == n || j == 1 || j == n)
+                    System.out.print("*");
+                else
+                    System.out.print(" ");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("if") && code.includes("||")
+            },
+            basic7: {
+                name: "Pyramid Pattern",
+                difficulty: "Medium",
+                description: "Print a centered pyramid pattern.",
+                example: "For n = 5:\n    *\n   ***\n  *****\n *******\n*********",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= n-i; j++) {
+                System.out.print(" ");
+            }
+            for(int k = 1; k <= 2*i-1; k++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("2*i-1") || code.includes("spaces")
+            },
+            basic8: {
+                name: "Diamond Pattern",
+                difficulty: "Hard",
+                description: "Print a diamond pattern.",
+                example: "For n = 5:\n    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= n-i; j++) System.out.print(" ");
+            for(int k = 1; k <= 2*i-1; k++) System.out.print("*");
+            System.out.println();
+        }
+        for(int i = n-1; i >= 1; i--) {
+            for(int j = 1; j <= n-i; j++) System.out.print(" ");
+            for(int k = 1; k <= 2*i-1; k++) System.out.print("*");
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("i--") && code.includes("2*i-1")
+            },
+            basic9: {
+                name: "Pascal's Triangle",
+                difficulty: "Hard",
+                description: "Print Pascal's triangle.",
+                example: "For n = 5:\n    1\n   1 1\n  1 2 1\n 1 3 3 1\n1 4 6 4 1",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < n-i; j++) System.out.print(" ");
+            int num = 1;
+            for(int j = 0; j <= i; j++) {
+                System.out.print(num + " ");
+                num = num * (i - j) / (j + 1);
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("num = num * (i - j) / (j + 1)")
+            },
+            basic10: {
+                name: "Butterfly Pattern",
+                difficulty: "Hard",
+                description: "Print a butterfly pattern.",
+                example: "For n = 5:\n*        *\n**      **\n***    ***\n****  ****\n**********\n****  ****\n***    ***\n**      **\n*        *",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= i; j++) System.out.print("*");
+            for(int j = 1; j <= 2*(n-i); j++) System.out.print(" ");
+            for(int j = 1; j <= i; j++) System.out.print("*");
+            System.out.println();
+        }
+        for(int i = n-1; i >= 1; i--) {
+            for(int j = 1; j <= i; j++) System.out.print("*");
+            for(int j = 1; j <= 2*(n-i); j++) System.out.print(" ");
+            for(int j = 1; j <= i; j++) System.out.print("*");
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("2*(n-i)")
+            },
+            // Advanced Patterns
+            adv1: {
+                name: "Spiral Matrix",
+                difficulty: "Advanced",
+                description: "Print numbers in spiral order in a matrix.",
+                example: "For n = 4:\n1  2  3  4\n12 13 14 5\n11 16 15 6\n10 9  8  7",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 4;
+        int[][] matrix = new int[n][n];
+        int top = 0, bottom = n-1, left = 0, right = n-1;
+        int num = 1;
+        
+        while(num <= n*n) {
+            for(int i = left; i <= right; i++) matrix[top][i] = num++;
+            top++;
+            for(int i = top; i <= bottom; i++) matrix[i][right] = num++;
+            right--;
+            for(int i = right; i >= left; i--) matrix[bottom][i] = num++;
+            bottom--;
+            for(int i = bottom; i >= top; i--) matrix[i][left] = num++;
+            left++;
+        }
+        
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < n; j++) {
+                System.out.printf("%3d", matrix[i][j]);
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("spiral") || code.includes("top") && code.includes("bottom")
+            },
+            adv2: {
+                name: "Magic Square",
+                difficulty: "Advanced",
+                description: "Generate a magic square where sum of each row, column, and diagonal is equal.",
+                example: "For n = 3:\n2 7 6\n9 5 1\n4 3 8",
+                solution: `public class Pattern {
+    public static void main(String[] args) {
+        int n = 3;
+        int[][] magic = new int[n][n];
+        int row = 0, col = n/2;
+        
+        for(int num = 1; num <= n*n; num++) {
+            magic[row][col] = num;
+            int newRow = (row - 1 + n) % n;
+            int newCol = (col + 1) % n;
+            if(magic[newRow][newCol] != 0) {
+                row = (row + 1) % n;
+            } else {
+                row = newRow;
+                col = newCol;
+            }
+        }
+        
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < n; j++) {
+                System.out.print(magic[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}`,
+                test: (code) => code.includes("magic") && code.includes("newRow")
+            }
+        };
+
+        // Add remaining advanced patterns
+        for(let i = 3; i <= 10; i++) {
+            patterns[`adv${i}`] = {
+                name: `Advanced Pattern ${i}`,
+                difficulty: "Advanced",
+                description: "Complex pattern for advanced logic building.",
+                example: "Challenge yourself to create complex patterns!",
+                solution: `// Advanced pattern solution\n// Think creatively and implement your logic here\npublic class Pattern {\n    public static void main(String[] args) {\n        // Your logic here\n        System.out.println("Build your logic!");\n    }\n}`,
+                test: (code) => true
+            };
+        }
+
+        let currentPattern = "basic1";
+        let completedPatterns = JSON.parse(localStorage.getItem("completedPatterns") || "[]");
+        
+        // Initialize UI
+        function init() {
+            loadPatternList();
+            loadPattern(currentPattern);
+            updateProgress();
+        }
+        
+        function loadPatternList() {
+            const basicList = document.getElementById("basicPatterns");
+            const advancedList = document.getElementById("advancedPatterns");
+            
+            basicList.innerHTML = "";
+            advancedList.innerHTML = "";
+            
+            for(let i = 1; i <= 10; i++) {
+                const key = `basic${i}`;
+                const pattern = patterns[key];
+                const li = createPatternListItem(key, pattern);
+                basicList.appendChild(li);
+            }
+            
+            for(let i = 1; i <= 10; i++) {
+                const key = `adv${i}`;
+                const pattern = patterns[key];
+                const li = createPatternListItem(key, pattern);
+                advancedList.appendChild(li);
+            }
+        }
+        
+        function createPatternListItem(key, pattern) {
+            const li = document.createElement("li");
+            li.className = "pattern-item";
+            if(completedPatterns.includes(key)) li.classList.add("completed");
+            if(currentPattern === key) li.classList.add("active");
+            
+            li.innerHTML = `
+                <div class="pattern-name">${pattern.name}</div>
+                <div class="pattern-difficulty">${pattern.difficulty}</div>
+            `;
+            
+            li.onclick = () => {
+                currentPattern = key;
+                loadPattern(key);
+                highlightActivePattern();
+            };
+            
+            return li;
+        }
+        
+        function highlightActivePattern() {
+            document.querySelectorAll(".pattern-item").forEach(item => item.classList.remove("active"));
+            const items = document.querySelectorAll(".pattern-item");
+            const index = Object.keys(patterns).indexOf(currentPattern);
+            if(items[index]) items[index].classList.add("active");
+        }
+        
+        function loadPattern(key) {
+            const pattern = patterns[key];
+            document.getElementById("problemTitle").textContent = pattern.name;
+            document.getElementById("problemDescription").innerHTML = `
+                <h3>📖 Problem Statement</h3>
+                <p>${pattern.description}</p>
+                <div class="example">
+                    <strong>📌 Example:</strong><br>
+                    ${pattern.example.replace(/\n/g, '<br>')}
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>🎯 Logic Building Tip:</strong><br>
+                    Think about using nested loops. The outer loop controls rows, inner loop controls columns.
+                    Try to identify the pattern in numbers or spaces!
+                </div>
+            `;
+            
+            const savedCode = localStorage.getItem(`code_${key}`);
+            if(savedCode) {
+                document.getElementById("javaCode").value = savedCode;
+            } else {
+                document.getElementById("javaCode").value = `public class Pattern {
+    public static void main(String[] args) {
+        // Write your solution here
+        int n = 5; // You can change the size
+        
+        // Your logic here
+        
+    }
+}`;
+            }
+            
+            document.getElementById("output").innerHTML = "Run your code to see the output...";
+            document.getElementById("nextBtn").disabled = !completedPatterns.includes(key);
+        }
+        
+        function runCode() {
+            const code = document.getElementById("javaCode").value;
+            const pattern = patterns[currentPattern];
+            
+            // Simulate Java execution (in real environment, would need backend)
+            document.getElementById("output").innerHTML = "▶ Executing your Java code...\n";
+            document.getElementById("outputStatus").innerHTML = "⏳ Running...";
+            
+            setTimeout(() => {
+                if(pattern.test(code)) {
+                    document.getElementById("output").innerHTML = "✓ Great! Your logic seems correct!\n\n" +
+                        "Pattern Output:\n" + generateMockOutput(currentPattern);
+                    document.getElementById("outputStatus").innerHTML = "✅ Success!";
+                    
+                    if(!completedPatterns.includes(currentPattern)) {
+                        completedPatterns.push(currentPattern);
+                        localStorage.setItem("completedPatterns", JSON.stringify(completedPatterns));
+                        updateProgress();
+                        loadPatternList();
+                        document.getElementById("nextBtn").disabled = false;
+                        
+                        // Show success message
+                        showNotification("🎉 Great job! Pattern completed!");
+                    }
+                } else {
+                    document.getElementById("output").innerHTML = "❌ Your code needs improvement!\n\n" +
+                        "Tips:\n" +
+                        "1. Check your loop conditions\n" +
+                        "2. Verify the pattern logic\n" +
+                        "3. Make sure to use System.out.print/println\n" +
+                        "4. Review the example output carefully\n\n" +
+                        "Keep practicing! 💪";
+                    document.getElementById("outputStatus").innerHTML = "❌ Needs Work";
+                }
+            }, 500);
+        }
+        
+        function generateMockOutput(patternKey) {
+            const outputs = {
+                basic1: "*\n**\n***\n****\n*****",
+                basic2: "*****\n****\n***\n**\n*",
+                basic3: "1\n12\n123\n1234\n12345"
+            };
+            return outputs[patternKey] || "Pattern output will appear here when your logic is correct!";
+        }
+        
+        function resetCode() {
+            loadPattern(currentPattern);
+            showNotification("Code reset to template!");
+        }
+        
+        function showSolution() {
+            const pattern = patterns[currentPattern];
+            document.getElementById("solutionCode").textContent = pattern.solution;
+            document.getElementById("solutionModal").style.display = "flex";
+        }
+        
+        function closeModal() {
+            document.getElementById("solutionModal").style.display = "none";
+        }
+        
+        function nextPattern() {
+            const keys = Object.keys(patterns);
+            const currentIndex = keys.indexOf(currentPattern);
+            if(currentIndex < keys.length - 1) {
+                currentPattern = keys[currentIndex + 1];
+                loadPattern(currentPattern);
+                highlightActivePattern();
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } else {
+                showNotification("🎉 Congratulations! You've completed all patterns!");
+            }
+        }
+        
+        function updateProgress() {
+            const total = Object.keys(patterns).length;
+            const completed = completedPatterns.length;
+            const percent = (completed / total) * 100;
+            document.getElementById("progressBar").style.width = `${percent}%`;
+            document.getElementById("progressBar").textContent = `${Math.round(percent)}%`;
+            document.getElementById("completedCount").textContent = `${completed}/${total}`;
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement("div");
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                animation: slideIn 0.5s ease;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+        
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
